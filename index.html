@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Papa</title>
+
+<style>
+body {
+  margin: 0;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  color: white;
+  overflow-x: hidden;
+}
+
+h1 {
+  margin-top: 30px;
+  font-size: 32px;
+  animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px white; }
+  to { text-shadow: 0 0 30px yellow; }
+}
+
+img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  margin: 15px;
+  border: 5px solid white;
+  object-fit: cover;
+}
+
+.message {
+  padding: 15px;
+  font-size: 18px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  color: #ff416c;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 Happy 39th Birthday Papa 🎂</h1>
+<h2>Akshay Mahant ❤️</h2>
+
+<img src="father1.jpg">
+<img src="father2.jpg">
+
+<div class="message">
+  Dear Papa,<br><br>
+  You are my hero and my biggest support.  
+  Thank you for everything you do for our family.  
+  May this year bring you health, happiness and success.  
+  We love you so much 💖
+</div>
+
+<button onclick="startCelebration()">Click for Surprise 🎁</button>
+
+<audio id="music" src="song.mp3"></audio>
+
+<canvas id="confetti"></canvas>
+
+<script>
+function startCelebration() {
+  document.getElementById("music").play();
+  startConfetti();
+  alert("🎊 Happy Birthday Papa! 🎊");
+}
+
+/* Simple Confetti */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function startConfetti() {
+  for (let i = 0; i < 100; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 8 + 2,
+      speed: Math.random() * 3 + 2
+    });
+  }
+  animate();
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  pieces.forEach(p => {
+    ctx.fillStyle = "yellow";
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+    p.y += p.speed;
+    if (p.y > canvas.height) p.y = 0;
+  });
+  requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
